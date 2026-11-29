@@ -421,6 +421,61 @@ footer p {
   padding: 8px 0 2px;
 }
 
+/* ---------- ask the agent ---------- */
+.ask-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ask-input {
+  flex: 1 1 320px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+}
+.ask-input:focus {
+  outline: none;
+  border-color: rgba(167, 199, 150, 0.55);
+}
+.ask-btn {
+  cursor: pointer;
+  font-family: inherit;
+}
+.ask-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.ask-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ask-chip:hover {
+  background: var(--panel-strong);
+  color: var(--text);
+}
+.ask-answer {
+  margin: 16px 0 2px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(167, 199, 150, 0.3);
+  background: rgba(167, 199, 150, 0.07);
+  color: #dbe6d2;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
 @media (max-width: 860px) {
   .grid-stats {
     grid-template-columns: repeat(2, 1fr);

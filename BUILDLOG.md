@@ -5,6 +5,44 @@ Newest first.
 
 ---
 
+## 2026-11-29 (IST) — Day 4: fresh pass, brief, ask-the-agent v1
+
+**Shipped**
+
+- **Decision pass #3** — 13 NAV-live names, **13 HOLDs, 0 simulated buys**,
+  again the honest outcome: it is a Sunday, so every NAV is Friday's close
+  held over the weekend (33–38 hours old) and the freshness gate blocks any
+  simulated trade. The held prices moved a lot since the trailing
+  references were seeded (NVDAc +15.24%, TSLAc +13.79%, METAc +10.87% vs
+  reference) — noted in each decision's reason, acted on by none of them,
+  because stale prices are not acted on. That discipline is the product.
+- **Onchain record completed** — pass #1's 13 decisions, queued back when
+  AgentLog was not yet deployed, are now anchored too. AgentLog
+  `count()` = **39**: all three passes, every decision, verifiable on
+  Basescan (Sepolia). One latent runner bug fixed on the way: the
+  `cast keccak` fallback did not inherit the Foundry PATH, so anchoring
+  crashed when pysha3 was absent; the pass itself had already saved state,
+  and the decisions were anchored from the saved record.
+- **Brief 2026-11-29** — generated from live API data (catalog now 435
+  records, 13 NAV-live), leading with the stale-price note as always.
+- **Ask-the-agent v1** on the dashboard — a deterministic Q&A panel that
+  answers from the agent's published records (API snapshot + decision log):
+  per-token NAV, freshness and decision reasons; portfolio state; pass
+  summaries; onchain verification. No language model, no invented numbers;
+  questions outside the records get an honest "I don't guess".
+- **Dashboard refreshed and redeployed** — pass #3, today's brief, the
+  anchored-decision count read from chain at build time (39), and the ask
+  panel are live at https://dashboard-two-lemon-96.vercel.app/
+
+**Verified**
+
+- `count()` read back from Base Sepolia = 39 after anchoring; deployer
+  balance 0.00496 ETH testnet remains.
+- `npm run build` clean; baked data checked (run 3, 13 decisions,
+  2026-11-29 brief, anchored 39, queued 0).
+
+---
+
 ## 2026-11-24 (IST) — Day 3: public dashboard v1 (pulled forward; built 2026-11-22)
 
 **Shipped**

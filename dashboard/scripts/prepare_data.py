@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import sys
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,6 +39,30 @@ def _load_json(path: Path, default):
         return json.loads(path.read_text())
     except Exception:
         return default
+
+
+def anchored_count(address: str):
+    """AgentLog count() from the Base Sepolia public RPC; None if unreachable."""
+    payload = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": [{"to": address, "data": "0x06661abd"}, "latest"],  # count()
+        }
+    ).encode()
+    req = urllib.request.Request(
+        "https://sepolia.base.org",
+        data=payload,
+        headers={"Content-Type": "application/json", "User-Agent": "stocksage-dashboard/1.0"},
+    )
+    for _attempt in range(2):  # one retry: the public RPC hiccups occasionally
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                return int(json.loads(resp.read())["result"], 16)
+        except Exception:
+            continue
+    return None
 
 
 def build_watchlist(portfolio: dict) -> dict:
@@ -139,7 +164,8 @@ def main() -> None:
             "address": deployment["address"],
             "chain": deployment.get("chain", "Base Sepolia"),
             "explorer_url": f"https://sepolia.basescan.org/address/{deployment['address']}",
-            "queued_count": 0,
+            "anchored_count": anchored_count(deployment["address"]),
+            "queued_count": len(pending),
         }
     else:
         onchain = {
@@ -147,6 +173,7 @@ def main() -> None:
             "address": None,
             "chain": "Base Sepolia",
             "explorer_url": "https://sepolia.basescan.org",
+            "anchored_count": None,
             "queued_count": len(pending),
         }
 

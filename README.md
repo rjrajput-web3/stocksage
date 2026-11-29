@@ -19,8 +19,12 @@ language, with real numbers and honest timestamps.
   Sepolia — ticker, side, the NAV reference price at decision time, and a
   hash of the agent's written reasoning — so anyone can verify what the
   agent did and when. No real money, no real securities, ever.
-- **Ask-the-agent** *(coming in v1)* — questions answered from live
-  Tokenized Stocks API data plus the agent's own onchain log.
+- **Ask-the-agent** — on the dashboard, a small Q&A panel that answers
+  questions about a token, the portfolio, the latest pass, price freshness,
+  the rules and the onchain log. Answers are assembled deterministically
+  from the agent's own published records (the API snapshot and the decision
+  log on the page) — no language model, no invented numbers, and it says so
+  when a question is outside those records.
 
 ## Why onchain logging?
 
@@ -45,10 +49,10 @@ product runs at $0 with no real assets involved.
 ## Repo layout
 
 - `api/` — hardened Tokenized Stocks API client (pagination, NAV staleness checks)
-- `agent/` — strategy engine + simulated portfolio (in build)
+- `agent/` — strategy engine + simulated portfolio
 - `contracts/` — AgentLog (Foundry project; Base Sepolia)
 - `briefs/` — the daily brief generator and the brief archive
-- `dashboard/` — public dashboard (in build)
+- `dashboard/` — public dashboard (live at https://dashboard-two-lemon-96.vercel.app/)
 
 Build history, day by day, including what broke: [BUILDLOG.md](BUILDLOG.md).
 

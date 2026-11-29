@@ -1,5 +1,6 @@
 import { marked } from "marked";
 import data from "../data/dashboard.json";
+import AskAgent from "./ask";
 
 const fmtUSD = (n, digits = 2) =>
   n == null
@@ -100,6 +101,9 @@ export default function Page() {
           </a>
           <a className="btn" href="#brief">
             Latest brief
+          </a>
+          <a className="btn" href="#ask">
+            Ask the agent
           </a>
           <a className="btn" href="#onchain">
             Onchain log
@@ -286,6 +290,9 @@ export default function Page() {
         </p>
       </section>
 
+      {/* ---------- ask the agent ---------- */}
+      <AskAgent />
+
       {/* ---------- brief ---------- */}
       {brief && (
         <section id="brief">
@@ -326,6 +333,12 @@ export default function Page() {
               <span className="k">Status</span>
               <span className="v">
                 {onchain.deployed ? "Deployed" : "Not yet deployed"}
+              </span>
+            </div>
+            <div className="kv">
+              <span className="k">Decisions anchored</span>
+              <span className="v">
+                {onchain.anchored_count != null ? onchain.anchored_count : "—"}
               </span>
             </div>
             <div className="kv">

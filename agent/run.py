@@ -52,8 +52,12 @@ def keccak256_hex(text: str) -> str:
 
         return "0x" + sha3.keccak_256(text.encode()).hexdigest()
     except ImportError:
+        env = dict(
+            os.environ,
+            PATH=os.path.expanduser("~/.foundry/bin") + ":" + os.environ.get("PATH", ""),
+        )
         out = subprocess.run(
-            ["cast", "keccak", text], capture_output=True, text=True, check=True
+            ["cast", "keccak", text], capture_output=True, text=True, check=True, env=env
         )
         return out.stdout.strip()
 

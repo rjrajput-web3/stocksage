@@ -4,68 +4,68 @@
   "positions": {},
   "references": {
     "ANTc": {
-      "nav": 87.595,
-      "nav_updated_at": "2026-11-21T00:56:41Z",
+      "nav": 91.43890733,
+      "nav_updated_at": "2026-11-27T18:00:54Z",
       "seeded_from": "live"
     },
     "CRCLc": {
-      "nav": 48.795,
-      "nav_updated_at": "2026-11-21T00:12:04Z",
+      "nav": 49.55,
+      "nav_updated_at": "2026-11-27T18:02:12Z",
       "seeded_from": "live"
     },
     "TSLAc": {
-      "nav": 350.45,
-      "nav_updated_at": "2026-11-20T22:43:49Z",
+      "nav": 398.777,
+      "nav_updated_at": "2026-11-27T18:41:08Z",
       "seeded_from": "live"
     },
     "GOOGLc": {
-      "nav": 269.71567647,
-      "nav_updated_at": "2026-11-20T21:42:19Z",
+      "nav": 276.02905646,
+      "nav_updated_at": "2026-11-27T18:02:55Z",
       "seeded_from": "live"
     },
     "SNDKc": {
-      "nav": 649.44,
-      "nav_updated_at": "2026-11-20T23:38:55Z",
+      "nav": 680.4,
+      "nav_updated_at": "2026-11-27T19:41:41Z",
       "seeded_from": "live"
     },
     "MSTRc": {
-      "nav": 79.37,
-      "nav_updated_at": "2026-11-21T00:08:11Z",
+      "nav": 81.54,
+      "nav_updated_at": "2026-11-27T20:02:02Z",
       "seeded_from": "live"
     },
     "INTCc": {
-      "nav": 52.915,
-      "nav_updated_at": "2026-11-20T23:50:55Z",
+      "nav": 56.97005,
+      "nav_updated_at": "2026-11-27T18:18:56Z",
       "seeded_from": "live"
     },
     "NVDAc": {
-      "nav": 129.82480034,
-      "nav_updated_at": "2026-11-20T23:42:40Z",
+      "nav": 149.61143864,
+      "nav_updated_at": "2026-11-27T18:35:16Z",
       "seeded_from": "live"
     },
     "SPCXc": {
-      "nav": 129.34,
-      "nav_updated_at": "2026-11-20T21:52:02Z",
+      "nav": 132.307,
+      "nav_updated_at": "2026-11-27T18:57:40Z",
       "seeded_from": "live"
     },
     "METAc": {
-      "nav": 567.17792022,
-      "nav_updated_at": "2026-11-20T21:15:17Z",
+      "nav": 628.8172561,
+      "nav_updated_at": "2026-11-27T17:03:12Z",
       "seeded_from": "live"
     },
     "MSFTc": {
-      "nav": 489.199,
-      "nav_updated_at": "2026-11-21T00:11:11Z",
+      "nav": 494.9,
+      "nav_updated_at": "2026-11-27T19:27:40Z",
       "seeded_from": "live"
     },
     "AAPLc": {
-      "nav": 345.29769685,
-      "nav_updated_at": "2026-11-20T23:12:02Z",
+      "nav": 358.32871417,
+      "nav_updated_at": "2026-11-27T15:17:49Z",
       "seeded_from": "live"
     },
     "AMZNc": {
-      "nav": 250.879,
-      "nav_updated_at": "2026-11-21T00:23:57Z",
+      "nav": 254.454,
+      "nav_updated_at": "2026-11-27T16:04:11Z",
       "seeded_from": "live"
     }
   },
@@ -277,9 +277,113 @@
       "nav_price": 350.45,
       "usd_amount": 0.0,
       "reason": "NAV feed for TSLAc is 20.0h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +0.00% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "AAPLc",
+      "side": "HOLD",
+      "nav_price": 358.32871417,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for AAPLc is 37.9h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +3.77% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "AMZNc",
+      "side": "HOLD",
+      "nav_price": 254.454,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for AMZNc is 37.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +1.42% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "ANTc",
+      "side": "HOLD",
+      "nav_price": 91.43890733,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for ANTc is 35.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +4.39% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "CRCLc",
+      "side": "HOLD",
+      "nav_price": 49.55,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for CRCLc is 35.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +1.55% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "GOOGLc",
+      "side": "HOLD",
+      "nav_price": 276.02905646,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for GOOGLc is 35.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +2.34% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "INTCc",
+      "side": "HOLD",
+      "nav_price": 56.97005,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for INTCc is 34.8h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +7.66% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "METAc",
+      "side": "HOLD",
+      "nav_price": 628.8172561,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for METAc is 36.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +10.87% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "MSFTc",
+      "side": "HOLD",
+      "nav_price": 494.9,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for MSFTc is 33.7h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +1.17% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "MSTRc",
+      "side": "HOLD",
+      "nav_price": 81.54,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for MSTRc is 33.1h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +2.73% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "NVDAc",
+      "side": "HOLD",
+      "nav_price": 149.61143864,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for NVDAc is 34.6h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +15.24% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "SNDKc",
+      "side": "HOLD",
+      "nav_price": 680.4,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for SNDKc is 33.5h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +4.77% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "SPCXc",
+      "side": "HOLD",
+      "nav_price": 132.307,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for SPCXc is 34.2h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +2.29% in the held price."
+    },
+    {
+      "run": 3,
+      "ticker": "TSLAc",
+      "side": "HOLD",
+      "nav_price": 398.777,
+      "usd_amount": 0.0,
+      "reason": "NAV feed for TSLAc is 34.5h old (stale; feeds hold the last close outside market hours). Published rules require a fresh NAV before any simulated trade. Move vs trailing reference is +13.79% in the held price."
     }
   ],
-  "runs": 2,
+  "runs": 3,
   "created_at": "2026-11-21T18:33:38.849851+00:00",
-  "updated_at": "2026-11-21T18:45:01.245277+00:00"
+  "updated_at": "2026-11-29T05:09:04.608928+00:00"
 }
