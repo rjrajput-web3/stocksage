@@ -177,8 +177,26 @@ def main() -> None:
             "queued_count": len(pending),
         }
 
+    # Carry the daily value history forward: one point per run day, so the
+    # dashboard can draw a real sparkline once a few days exist. Same-day
+    # reruns replace that day's point instead of duplicating it.
+    prev = _load_json(OUT, {})
+    portfolio_history = prev.get("portfolio_history", [])
+    today = datetime.now(timezone.utc).date().isoformat()
+    portfolio_history = [p for p in portfolio_history if p.get("date") != today]
+    portfolio_history.append(
+        {
+            "date": today,
+            "total_value": round(cash + positions_value, 2),
+            "cash": cash,
+            "positions_value": round(positions_value, 2),
+        }
+    )
+    portfolio_history.sort(key=lambda p: p.get("date", ""))
+
     data = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "portfolio_history": portfolio_history,
         "portfolio": {
             "virtual_capital_usd": portfolio.get("virtual_capital_usd"),
             "cash": cash,

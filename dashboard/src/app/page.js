@@ -79,9 +79,76 @@ function SideBadge({ side }) {
   return <span className={cls}>{side}</span>;
 }
 
+/** Colour-coded letter avatar for a ticker — tokenized stocks have no logo feed,
+ * so each gets a stable gradient derived from its symbol instead of a blank box. */
+function TickerBadge({ ticker }) {
+  let h = 0;
+  for (const ch of ticker) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return (
+    <span
+      className="tbadge"
+      style={{
+        background: `linear-gradient(135deg, hsl(${h} 42% 38%), hsl(${(h + 40) % 360} 38% 22%))`,
+      }}
+    >
+      {ticker.replace(/c$/, "")[0]}
+    </span>
+  );
+}
+
+function pctClass(n) {
+  if (n == null) return "";
+  return n > 0 ? "up" : n < 0 ? "down" : "";
+}
+function fmtPct(n) {
+  if (n == null) return "—";
+  return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+}
+
+/** Pulls "Move vs trailing reference is +3.77% in the held price." out of the
+ * repeated reason text so it can be its own sortable, scannable column. */
+function extractMove(reason) {
+  const m = /trailing reference is ([+-]?[\d.]+)%/.exec(reason || "");
+  return m ? parseFloat(m[1]) : null;
+}
+
+/** Same up/down colour language as the tables, applied to signed percentages
+ * inside the plain-language brief so the whole page reads consistently. */
+function colorizePercents(html) {
+  return html.replace(/([+-]\d+(?:\.\d+)?%)/g, (m) =>
+    `<span class="${m.startsWith("-") ? "down" : "up"}">${m}</span>`
+  );
+}
+
+/** Tiny inline sparkline of portfolio total value. Only rendered once real
+ * daily history exists (prepare_data.py appends one point per run day). */
+function Sparkline({ points }) {
+  const vals = points.map((p) => p.total_value);
+  const min = Math.min(...vals);
+  const max = Math.max(...vals);
+  const span = max - min || 1;
+  const w = 260, h = 56, pad = 4;
+  const step = (w - pad * 2) / (vals.length - 1 || 1);
+  const coords = vals.map((v, i) => [
+    pad + i * step,
+    h - pad - ((v - min) / span) * (h - pad * 2),
+  ]);
+  const line = coords.map((c) => c.join(",")).join(" ");
+  const last = coords[coords.length - 1];
+  return (
+    <svg className="spark" viewBox={`0 0 ${w} ${h}`} role="img"
+      aria-label={`Portfolio value over ${vals.length} days`}>
+      <polyline points={line} fill="none" stroke="var(--sage-bright)"
+        strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={last[0]} cy={last[1]} r="3" fill="var(--sage-bright)" />
+    </svg>
+  );
+}
+
 export default function Page() {
   const { portfolio, decisions, watchlist, brief, onchain, links } = data;
-  const briefHtml = brief ? marked.parse(brief.markdown) : null;
+  const portfolioHistory = data.portfolio_history || [];
+  const briefHtml = brief ? colorizePercents(marked.parse(brief.markdown)) : null;
   const generated = fmtDateTime(data.generated_at);
 
   return (
@@ -90,7 +157,7 @@ export default function Page() {
       <header className="site-header">
         <div className="brand">
           <Logo />
-          <div>
+          <div className="brand-text">
             <div className="name">StockSage</div>
             <div className="tag">Tokenized stocks on Base, explained plainly</div>
           </div>
@@ -122,7 +189,15 @@ export default function Page() {
           portfolio under published rules — every decision recorded, with its
           reasoning, for anyone to check.
         </p>
-        <span className="chip">Simulated portfolio. Not financial advice.</span>
+        <div className="hero-chips">
+          {onchain.anchored_count != null && (
+            <a className="chip chip-proof" href={onchain.explorer_url}
+              target="_blank" rel="noreferrer">
+              {onchain.anchored_count} decisions anchored onchain ↗
+            </a>
+          )}
+          <span className="chip">Simulated portfolio. Not financial advice.</span>
+        </div>
       </div>
 
       {/* ---------- portfolio ---------- */}
@@ -140,6 +215,9 @@ export default function Page() {
             <div className="label">Total value</div>
             <div className="value">{fmtUSD(portfolio.total_value)}</div>
             <div className="note">Virtual funds, never real money</div>
+            {portfolioHistory.length >= 3 && (
+              <Sparkline points={portfolioHistory} />
+            )}
           </div>
           <div className="card stat">
             <div className="label">Cash</div>
@@ -211,20 +289,64 @@ export default function Page() {
             agent&apos;s written reason
           </span>
         </div>
+        {decisions.items.every((d) => d.side === "HOLD") && (
+          <div className="notice notice-amber">
+            <span>
+              <strong>Every name was HOLD this pass.</strong> NAV feeds were
+              showing a held weekend close across the board, and the
+              published rules require a fresh price before any simulated
+              trade — so the agent did nothing, and recorded why for each
+              token below.
+            </span>
+          </div>
+        )}
         <div className="card">
-          {decisions.items.map((d) => (
-            <div className="decision" key={d.ticker}>
-              <div className="decision-top">
-                <span className="ticker">{d.ticker}</span>
-                <SideBadge side={d.side} />
-                <span className="nav">
-                  NAV at decision: {fmtNAV(d.nav_price)}
-                  {d.usd_amount > 0 ? ` · amount ${fmtUSD(d.usd_amount)}` : ""}
-                </span>
-              </div>
-              <p className="reason">{d.reason}</p>
-            </div>
-          ))}
+          <div className="table-scroll">
+            <table className="decision-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Decision</th>
+                  <th className="num">NAV at decision</th>
+                  <th className="num">vs trailing ref.</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                {decisions.items.map((d) => {
+                  const move = extractMove(d.reason);
+                  return (
+                    <tr key={d.ticker}>
+                      <td className="ticker">
+                        <span className="token-cell">
+                          <TickerBadge ticker={d.ticker} />
+                          {d.ticker}
+                        </span>
+                      </td>
+                      <td>
+                        <SideBadge side={d.side} />
+                      </td>
+                      <td className="num">
+                        {fmtNAV(d.nav_price)}
+                        {d.usd_amount > 0 ? (
+                          <div className="note" style={{ marginTop: 2 }}>
+                            {fmtUSD(d.usd_amount)}
+                          </div>
+                        ) : null}
+                      </td>
+                      <td className={`num ${pctClass(move)}`}>{fmtPct(move)}</td>
+                      <td>
+                        <details className="why">
+                          <summary>why</summary>
+                          <p className="reason">{d.reason}</p>
+                        </details>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -262,7 +384,12 @@ export default function Page() {
               <tbody>
                 {watchlist.items.map((s) => (
                   <tr key={s.symbol}>
-                    <td className="ticker">{s.symbol}</td>
+                    <td className="ticker">
+                      <span className="token-cell">
+                        <TickerBadge ticker={s.symbol} />
+                        {s.symbol}
+                      </span>
+                    </td>
                     <td className="company">{s.name}</td>
                     <td className="num">{fmtNAV(s.nav)}</td>
                     <td className="company">
